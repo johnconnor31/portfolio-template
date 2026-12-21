@@ -115,6 +115,15 @@ The contact form is ready to use. You can:
 - Use services like Formspree, Netlify Forms, or Vercel Forms
 - Edit `app/api/contact/route.ts` for custom handling
 
+### 📊 Page Visit Tracking
+
+Page visits are recorded in Supabase when tracking is configured. To enable it:
+
+1. Apply `supabase/migrations/20261221182414_create_page_visits.sql` to your Supabase project.
+2. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the server environment, and set `NEXT_PUBLIC_ENABLE_ANALYTICS=true` to enable the tracker. Keep the service role key private; do not expose it as a `NEXT_PUBLIC_` variable.
+
+The tracker records a random visitor ID, page path, active time on the page, and the visitor's country when the app is deployed on Vercel. It does not collect IP addresses; country is left blank on other hosting platforms. Make sure your privacy notice and consent practices meet the requirements that apply to your site.
+
 ## 📁 Project Structure
 
 ```
